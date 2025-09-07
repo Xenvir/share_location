@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Share Your Location</title>
+</head>
+<body>
+  <h2>Click the button to share your location with us</h2>
+  <button onclick="getLocation()">Share Location</button>
+  <p id="status"></p>
+
+  <script>
+    function getLocation() {
+      const status = document.getElementById("status");
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          function(position) {
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
+            status.innerHTML = `Your location has been captured:<br>Latitude: ${latitude}<br>Longitude: ${longitude}`;
+            
+            // Send location to your server (replace URL with yours)
+            fetch('https://your-server.com/save-location', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ latitude, longitude })
+            });
+          },
+          function(error) {
+            status.innerHTML = "Permission denied or unable to get location.";
+          }
+        );
+      } else {
+        status.innerHTML = "Geolocation is not supported by this browser.";
+      }
+    }
+  </script>
+</body>
+</html>
